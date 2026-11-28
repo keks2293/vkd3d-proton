@@ -27052,8 +27052,11 @@ static HRESULT d3d12_command_signature_init_state_template_dgc(struct d3d12_comm
 
                 if (!(root_signature->root_descriptor_raw_va_mask & (1ull << root_parameter_index)))
                 {
-                    ERR("Root parameter %u is not a raw VA. Cannot implement command signature which updates root descriptor.\n",
-                            root_parameter_index);
+                    ERR("Root parameter %u (type %u, raw_va_mask %#" PRIx64 ", bindless %#x) is not a raw VA. "
+                        "Cannot implement command signature which updates root descriptor.\n",
+                            root_parameter_index, root_parameter->parameter_type,
+                            root_signature->root_descriptor_raw_va_mask,
+                            device->bindless_state.flags);
                     hr = E_NOTIMPL;
                     goto end;
                 }
